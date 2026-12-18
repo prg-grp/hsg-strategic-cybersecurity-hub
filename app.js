@@ -6,12 +6,14 @@
   const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
   /* ---------- Section switches ---------- */
-  const show = Object.assign({ event: true, eventsTracker: true, participate: true, partners: true }, D.show || {});
+  const show = Object.assign({ event: true, eventsTracker: true, participate: true, partners: true, study: true }, D.show || {});
   const remove = (sel) => document.querySelectorAll(sel).forEach((n) => n.remove());
-  if (!show.event) {
-    remove("#event-card, #event, #programme, .cta, nav a[href='#event'], nav a[href='#programme'], .hero .actions a[href='#event']");
-    document.querySelector(".hero .container").style.gridTemplateColumns = "1fr";
-  }
+  if (!show.event) remove("#event-card, #event-teaser, #event, #programme, .cta, nav a[href='#event'], nav a[href='#programme'], .hero .actions a[href='#event']");
+  if (!show.study) remove("#study-card, #study, nav a[href='#study']");
+  // When both cards are on, keep the specialisation in the hero and move the event card into the event section.
+  if (show.event && show.study) { const slot = $("event-card-slot"), card = $("event-card"); if (slot && card) slot.appendChild(card); }
+  else remove("#event-teaser");
+  if (!document.querySelector(".hero aside")) document.querySelector(".hero .container").style.gridTemplateColumns = "1fr";
   if (!show.eventsTracker) remove("#events, nav a[href='#events']");
   if (!show.partners) remove("#partners-title, #partners");
   if (!show.participate) remove("#participate, nav a[href='#participate'], .hero .actions a[href='#participate']");
@@ -37,6 +39,7 @@
   $("event-card").innerHTML = `
     <span class="eyebrow">${esc(ev.label)}</span>
     <h3>${esc(ev.title)}</h3>
+    ${ev.theme ? `<div class="prog">${esc(ev.theme)}</div>` : ""}
     <div class="when">${esc(ev.dateLabel)} · ${esc(ev.timeLabel)}<br><span class="muted" style="font-weight:400">${esc(ev.location)}</span></div>
     <div class="countdown"><div class="label">Countdown</div><div id="countdown"></div></div>
     <div class="actions">${regBtn("")}<button class="btn outline" id="ics-btn" type="button">Add to calendar</button></div>`;
@@ -59,6 +62,19 @@
   }
   if (show.event) { renderCountdown(); setInterval(renderCountdown, 1000); }
 
+  /* ---------- Event teaser in the hero (links to the section below) ---------- */
+  if (show.event && $("event-teaser").tagName === "A") {
+    const d = new Date(ev.start);
+    const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
+    $("event-teaser").innerHTML = `
+      <span class="badge day">Flagship event</span>
+      <h3>${esc(ev.title)}</h3>
+      <div class="theme-line">${esc(ev.theme || "")}</div>
+      <div class="when">${esc(ev.dateLabel)} · ${esc(ev.timeLabel)}<span>${esc(ev.location.split(",")[0])}, University of St.Gallen</span></div>
+      <div class="reg">${reg.open ? "Registration is open" : "Registration opens soon"} · ${esc(reg.note || "")}</div>
+      <div class="actions"><span class="btn">Programme and details</span></div>`;
+  }
+
   /* ---------- Calendar (.ics) download ---------- */
   function icsDate(iso) { return new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
   function downloadIcs(title, start, end, location, description, url) {
@@ -73,6 +89,29 @@
   }
   if (show.event) $("ics-btn").addEventListener("click", () => downloadIcs(ev.title, ev.start, ev.end, ev.location, ev.subtitle, location.href.split("#")[0]));
 
+  /* ---------- Master specialisation ---------- */
+  if (show.study && D.study) {
+    const st = D.study;
+    const link = (l, cls) => `<a class="btn ${cls}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
+    const deadline = (st.facts || []).find((f) => /deadline/i.test(f.label));
+    $("study-card").innerHTML = `
+      <span class="badge">${esc(st.badge || "New")}</span>
+      <h3>${esc(st.title)}</h3>
+      <div class="prog">${esc(st.programme)}</div>
+      <p>${esc(st.pillars.map((p) => p.title).join(" · "))}</p>
+      ${deadline ? `<div class="deadline">Application deadline: ${esc(deadline.value)}</div>` : ""}
+      <div class="actions">${link(st.cta, "")}<a class="btn outline" href="#study">Details</a></div>`;
+    $("study-eyebrow").textContent = st.eyebrow;
+    $("study-title").textContent = st.title;
+    $("study-programme").textContent = st.programme;
+    $("study-intro").textContent = st.intro;
+    $("study-pillars").innerHTML = st.pillars.map((p, i) => `
+      <div class="card focus"><div class="num">${String(i + 1).padStart(2, "0")}</div><h3>${esc(p.title)}</h3><p class="muted" style="margin:0">${esc(p.text)}</p></div>`).join("");
+    $("study-careers").innerHTML = st.careers.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("study-facts").innerHTML = st.facts.map((f) => `<dt>${esc(f.label)}</dt><dd>${esc(f.value)}</dd>`).join("");
+    $("study-actions").innerHTML = link(st.cta, "") + (st.cta2 ? link(st.cta2, "outline") : "");
+  }
+
   /* ---------- About ---------- */
   $("about-title").textContent = D.hub.tagline;
   $("about-text").innerHTML = D.hub.about.map((p) => `<p>${esc(p)}</p>`).join("");
@@ -82,12 +121,14 @@
   if (show.event) {
   $("event-label").textContent = ev.label;
   $("event-title").textContent = ev.title;
+  $("event-theme").textContent = ev.theme || "";
   $("event-subtitle").textContent = ev.subtitle;
+  $("event-description").innerHTML = (ev.description || []).map((p) => `<p>${esc(p)}</p>`).join("");
   $("event-facts").innerHTML = ev.keyFacts.map((f) => `<div class="card"><small class="muted" style="text-transform:uppercase;letter-spacing:.1em;font-size:.75rem">${esc(f.label)}</small><h3 style="margin:6px 0 0">${esc(f.value)}</h3></div>`).join("");
   $("event-audience").innerHTML = ev.audience.map((a) => `<li>${esc(a)}</li>`).join("");
   $("event-reg-note").textContent = [reg.note, reg.deadline].filter(Boolean).join(" ");
   $("event-reg").innerHTML = regBtn("");
-  $("cta-text").textContent = ev.subtitle + " " + (reg.note || "");
+  $("cta-text").textContent = (ev.theme ? ev.theme + ". " : "") + ev.dateLabel + ", " + ev.timeLabel + ", " + ev.location.split(",")[0] + ", University of St.Gallen. " + (reg.note || "");
   $("cta-btn").innerHTML = regBtn("on-dark");
   }
 
@@ -121,7 +162,7 @@
         <div class="time">${esc(p.time)}</div>
         <div>
           <div class="title">${esc(p.title)}${p.type !== "break" ? `<span class="type ${esc(p.type)}">${esc(p.type)}</span>` : ""}</div>
-          ${p.speakers && p.speakers.length ? `<div class="speakers">${esc(p.speakers.join(", "))}</div>` : ""}
+          ${p.speakers && p.speakers.length ? `<div class="speakers">${p.speakers.map(esc).join("<br>")}</div>` : ""}
           ${p.abstract ? `<div class="abstract">${esc(p.abstract)}</div><button class="more" type="button">Details</button>` : ""}
         </div>
       </li>`).join("");
@@ -185,13 +226,16 @@
       <a href="${esc(p.url)}" ${p.url.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(p.cta)}</a></div>`).join("");
 
   /* ---------- Team and partners ---------- */
-  $("team-grid").innerHTML = D.team.map((t) => `
+  const personCard = (t) => `
     <div class="person">
       ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">` : ""}<div class="photo" data-initials="${esc(initials(t.name))}">${t.photo ? `<img src="${esc(t.photo)}" alt="${esc(t.name)}" onerror="this.parentNode.textContent=this.parentNode.dataset.initials">` : esc(initials(t.name))}</div>${t.url ? `</a>` : ""}
       <h3>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">${esc([t.title, t.name].filter(Boolean).join(" "))}</a>` : esc([t.title, t.name].filter(Boolean).join(" "))}</h3>
       <div class="role">${esc(t.role)}</div>
       <div class="aff">${esc(t.affiliation)}</div>
-    </div>`).join("");
+    </div>`;
+  $("team-grid").innerHTML = D.team.map(personCard).join("");
+  if (D.coordination && D.coordination.length) $("coord-grid").innerHTML = D.coordination.map(personCard).join("");
+  else remove("#coord-title, #coord-grid");
   if (show.partners) $("partners").innerHTML = D.partners.map((p) => `
     <a href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.name)}">${p.logo ? `<img src="${esc(p.logo)}" alt="${esc(p.name)}">` : esc(p.name)}</a>`).join("");
 

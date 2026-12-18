@@ -6,10 +6,11 @@
 window.SITE_DATA = {
   // Section switches: set to true to show a section again.
   show: {
-    event: false,          // flagship event card, event section, programme and registration banner
+    event: true,           // flagship event card, event section, programme and registration banner
     eventsTracker: false,  // upcoming/past events calendar
     participate: false,    // "Participate in Hub activities" section
-    partners: false        // "Partners and supporters" logo strip in the team section
+    partners: false,       // "Partners and supporters" logo strip in the team section
+    study: true            // Master specialisation in Strategic Cybersecurity (hero card + section)
   },
 
   hub: {
@@ -29,16 +30,50 @@ window.SITE_DATA = {
     flow: ["Technical expertise", "Leadership and governance", "Communication", "Decision-making", "Crisis management"]
   },
 
+  // Master specialisation: shown as a call-out card in the hero and as its own section.
+  study: {
+    badge: "New",
+    eyebrow: "Study with us",
+    title: "Specialisation in Strategic Cybersecurity",
+    programme: "Master in Computer Science (MCS), University of St.Gallen",
+    intro: "A new specialisation that prepares graduates to design, evaluate and manage secure systems while taking into account the strategic, organisational and societal dimension of cybersecurity. It builds on HSG's strength in combining computer science with business and leadership topics.",
+    pillars: [
+      { title: "Theoretical foundations", text: "Mathematical foundations of security, cryptography, and software and system verification." },
+      { title: "Technological skills", text: "Designing and implementing secure software and systems: operating-system, network and database security, secure coding, usable security, SecDevOps." },
+      { title: "Organisational skills", text: "Management, policy, regulation, privacy, incident response and governance: cybersecurity as a strategic responsibility." }
+    ],
+    careers: [
+      "Security engineer, security analyst, cryptographer, penetration tester",
+      "Security architect, cybersecurity consultant, security risk manager, on the path to CISO",
+      "Data protection specialist, cybersecurity policy analyst, incident response coordinator",
+      "Cybersecurity researcher, PhD and academic career"
+    ],
+    facts: [
+      { label: "Programme", value: "Master in Computer Science" },
+      { label: "Language", value: "English" },
+      { label: "Duration", value: "4 semesters, 120 ECTS" },
+      { label: "Application deadline", value: "30 April" }
+    ],
+    cta: { label: "Learn more about the specialisation", url: "https://www.unisg.ch/de/studium/programme/master/mcs/specialisations/strategic-cybersecurity/" },
+    cta2: { label: "Master in Computer Science", url: "https://www.unisg.ch/en/studium/programme/master/mcs/" }
+  },
+
   event: {
-    label: "Flagship event",
-    title: "First St.Gallen Strategic Cybersecurity Day",
-    subtitle: "Cybersecurity as a strategic priority for leaders, practitioners and the public sector.",
+    label: "Flagship event · 5 March 2027",
+    title: "HSG Strategic Cybersecurity Day",
+    theme: "Strategic Cybersecurity in the Age of AI and Quantum",
+    subtitle: "Hosted by the HSG Strategic Cybersecurity Hub, University of St.Gallen.",
+    description: [
+      "The St.Gallen Strategic Cybersecurity Day brings together academia, industry, and the public sector for a day of keynotes, panel discussions, and networking.",
+      "The inaugural edition explores how AI and quantum computing are reshaping cybersecurity strategy, from AI-driven attacks and defences to privacy-preserving AI, digital identity, and the transition to post-quantum cryptography.",
+      "The day is designed for cybersecurity leaders, practitioners, decision-makers, and researchers. It aims to build a lasting network across the Swiss cybersecurity community and to open up opportunities for collaboration."
+    ],
     // ISO date-times with time zone; used for the countdown and the calendar file.
-    start: "2027-03-05T08:30:00+01:00",
-    end: "2027-03-05T17:30:00+01:00",
+    start: "2027-03-05T14:00:00+01:00",
+    end: "2027-03-05T19:00:00+01:00",
     dateLabel: "Friday, 5 March 2027",
-    timeLabel: "08:30 – 17:30",
-    location: "University of St.Gallen, Dufourstrasse 50, 9000 St.Gallen",
+    timeLabel: "14:00 – 19:00",
+    location: "SQUARE, University of St.Gallen, Guisanstrasse 20, 9010 St.Gallen",
     audience: [
       "Cybersecurity leaders and practitioners",
       "Decision makers and executives",
@@ -47,42 +82,45 @@ window.SITE_DATA = {
       "Public sector and administration"
     ],
     registration: {
-      open: true,
+      open: false,              // set to true once the registration link is live
       url: "#",                 // registration link (HSG event tool, Eventbrite, ...)
       label: "Register",
       note: "Participation is free of charge. Seats are limited.",
-      deadline: "Registration closes on 26 February 2027."
+      deadline: "Registration opens soon."
     },
     keyFacts: [
-      { label: "Date", value: "5 March 2027" },
-      { label: "Location", value: "University of St.Gallen" },
-      { label: "Language", value: "English" },
+      { label: "Date", value: "Friday, 5 March 2027" },
+      { label: "Time", value: "14:00 – 19:00" },
+      { label: "Location", value: "SQUARE, University of St.Gallen" },
       { label: "Participation", value: "Free, registration required" }
     ]
   },
 
-  // Programme: time, title, type (keynote | talk | panel | break | workshop), speakers, abstract.
+  // Preliminary programme. type: keynote | talk | panel | break.
+  // Only confirmed speakers are listed; "to be announced" for the others. Edit freely.
   programme: [
-    { time: "08:30", title: "Registration and coffee", type: "break" },
-    { time: "09:00", title: "Welcome and opening", type: "talk", speakers: ["Guido Salvaneschi"],
-      abstract: "Why cybersecurity must be addressed at a strategic level, and what the Hub wants to achieve." },
-    { time: "09:20", title: "Opening keynote: Cyber resilience as a board-level responsibility", type: "keynote",
-      speakers: ["Keynote speaker (TBA)"],
-      abstract: "Placeholder abstract. Replace with the final text once the speaker is confirmed." },
-    { time: "10:10", title: "Coffee break", type: "break" },
-    { time: "10:40", title: "Panel: Securing critical infrastructure in Switzerland", type: "panel",
-      speakers: ["Panelist (TBA)", "Panelist (TBA)", "Panelist (TBA)"],
-      abstract: "Perspectives from operators, regulators and researchers." },
-    { time: "11:40", title: "AI and cybersecurity: threats, defences and governance", type: "talk",
-      speakers: ["Speaker (TBA)"],
-      abstract: "How AI changes both the attack and the defence side, and what leaders need to decide now." },
-    { time: "12:20", title: "Lunch", type: "break" },
-    { time: "13:30", title: "Workshop A: Threat modelling for executives", type: "workshop", speakers: ["Facilitator (TBA)"] },
-    { time: "13:30", title: "Workshop B: Secure software supply chains", type: "workshop", speakers: ["Facilitator (TBA)"] },
-    { time: "15:00", title: "Coffee break", type: "break" },
-    { time: "15:30", title: "Closing keynote: The next five years of cyber risk", type: "keynote", speakers: ["Keynote speaker (TBA)"] },
-    { time: "16:20", title: "Closing remarks", type: "talk", speakers: ["Guido Salvaneschi"] },
-    { time: "16:30", title: "Networking apéro", type: "break" }
+    { time: "14:00", title: "Welcome coffee", type: "break" },
+    { time: "14:30", title: "Welcome and introduction", type: "talk", speakers: ["HSG Strategic Cybersecurity Hub"],
+      abstract: "Opening, objectives of the day and a short overview of the Hub." },
+    { time: "14:40", title: "Keynote: the public sector perspective", type: "keynote",
+      speakers: ["Speaker to be announced"] },
+    { time: "15:00", title: "Keynote", type: "keynote",
+      speakers: ["Florian Schütz, Director, National Cyber Security Centre (NCSC), Swiss Confederation"],
+      abstract: "Political and institutional perspective on strategic cybersecurity." },
+    { time: "15:20", title: "Expert talk", type: "talk",
+      speakers: ["Bart Preneel, Professor and Head of COSIC, KU Leuven"],
+      abstract: "Academic perspective." },
+    { time: "15:40", title: "Panel: Back to the basics", type: "panel",
+      speakers: ["Elçin Biren, CEO, Swiss CyberSmart", "Nicolas Capitoni, Cybersecurity Leader, Cisco Switzerland", "Proton (speaker to be announced)", "further panelists to be announced"] },
+    { time: "16:05", title: "Coffee break and networking", type: "break" },
+    { time: "16:30", title: "Expert talk", type: "talk", speakers: ["Silvan Schellenberg, CISO Switzerland, UBS"] },
+    { time: "16:45", title: "Expert talk", type: "talk", speakers: ["Ragnar Schierholz, Global Cyber Security Portfolio Manager, ABB Process Automation"] },
+    { time: "17:00", title: "Panel: Bringing different perspectives together", type: "panel",
+      speakers: ["Panelists to be announced"],
+      abstract: "Industry case studies and perspectives from different sectors." },
+    { time: "17:25", title: "Closing and key takeaways", type: "talk", speakers: ["HSG Strategic Cybersecurity Hub"],
+      abstract: "Main insights and outlook." },
+    { time: "17:35", title: "Apéro", type: "break" }
   ],
 
   // Numbered focus areas with an expandable "More" text and optional links.
@@ -103,8 +141,8 @@ window.SITE_DATA = {
 
   // Events tracker: entries are sorted automatically into upcoming and past by date.
   events: [
-    { date: "2027-03-05", time: "08:30 – 17:30", title: "First St.Gallen Strategic Cybersecurity Day",
-      location: "University of St.Gallen", url: "#event", type: "Conference" },
+    { date: "2027-03-05", time: "14:00 – 19:00", title: "HSG Strategic Cybersecurity Day",
+      location: "SQUARE, University of St.Gallen", url: "#event", type: "Conference" },
     { date: "2026-11-04", time: "", title: "Launch of the Strategic Cybersecurity Hub St.Gallen",
       location: "St.Gallen", url: "", type: "Announcement" }
   ],
@@ -125,6 +163,12 @@ window.SITE_DATA = {
       affiliation: "University of St.Gallen", photo: "img/katerina-mitrokotsa.jpg", url: "https://www.unisg.ch/en/university/about-us/organisation/detail/person-id/dcd1ccda-0c2f-453d-b990-514e04a7aa6a/" },
     { title: "Prof. Dr.", name: "Guido Salvaneschi", role: "Full Professor of Software and Systems Security; Director, Institute of Computer Science",
       affiliation: "University of St.Gallen", photo: "img/guido-salvaneschi.jpg", url: "https://www.unisg.ch/en/university/about-us/organisation/detail/person-id/98878da9-6fff-4cad-bf4c-7d66669ebc4f/"}
+  ],
+
+  // Coordination team, shown below the professors.
+  coordination: [
+    { name: "Angelina Makri", role: "Project Coordinator", affiliation: "Institute of Computer Science, University of St.Gallen",
+      photo: "img/angelina-makri.jpg", url: "" }
   ],
 
   partners: [

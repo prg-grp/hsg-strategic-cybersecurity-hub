@@ -6,7 +6,7 @@
   <title>HSG Strategic Cybersecurity Hub</title>
   <meta name="description" content="HSG Strategic Cybersecurity Hub at the University of St.Gallen: connecting cybersecurity research, leadership, and practice.">
   <link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -21,13 +21,14 @@
     <div class="container">
       <a class="brand" href="#top">
         <img class="mark" src="img/logo-mark.svg" alt="HSG SC HUB logo" width="44" height="44">
-        <span class="name" id="brand-name">HSG SC HUB<small>Strategic Cybersecurity Hub · University of St.Gallen</small></span>
+        <span class="name" id="brand-name">HSG SC HUB<small>Strategic Cybersecurity Hub</small></span>
       </a>
       <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="main-nav">
         <ul>
           <li><a href="#about">About</a></li>
-          <li><a href="#event">Event</a></li>
+          <li><a href="#study">Master</a></li>
+          <li><a href="#event">Cybersecurity Day</a></li>
           <li><a href="#programme">Programme</a></li>
           <li><a href="#focus">Focus areas</a></li>
           <li><a href="#events">Events</a></li>
@@ -51,16 +52,44 @@
           <div class="verbs" id="hero-verbs"></div>
           <p class="lead" id="hero-intro"></p>
           <div class="actions">
-            <a class="btn on-dark" href="#event">Strategic Cybersecurity Day</a>
+            
             <a class="btn outline on-dark" href="#participate">Participate</a>
           </div>
         </div>
-        <aside class="event-card" id="event-card"></aside>
+        <div class="hero-side">
+          <aside class="event-card study-card" id="study-card"></aside>
+          <a class="event-card study-card event-teaser" id="event-teaser" href="#event"></a>
+          <aside class="event-card" id="event-card"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Master specialisation -->
+    <section class="section study" id="study">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" id="study-eyebrow"></span>
+          <h2 id="study-title"></h2>
+          <p class="programme" id="study-programme"></p>
+          <p id="study-intro"></p>
+        </div>
+        <div class="grid cols-3" id="study-pillars"></div>
+        <div class="study-bottom">
+          <div>
+            <h3>Career perspectives</h3>
+            <ul class="audience" id="study-careers"></ul>
+          </div>
+          <div>
+            <h3>Key facts</h3>
+            <dl class="facts-list" id="study-facts"></dl>
+            <div class="actions" id="study-actions"></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- About -->
-    <section class="section" id="about">
+    <section class="section alt" id="about">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">About the Hub</span>
@@ -77,9 +106,14 @@
         <div class="section-head">
           <span class="eyebrow" id="event-label"></span>
           <h2 id="event-title"></h2>
+          <p class="theme" id="event-theme"></p>
           <p id="event-subtitle"></p>
+          <div id="event-description"></div>
         </div>
-        <div class="grid cols-4" id="event-facts" style="margin-bottom:36px"></div>
+        <div class="event-layout">
+          <div class="grid cols-2" id="event-facts"></div>
+          <div id="event-card-slot"></div>
+        </div>
         <h3>Who should attend</h3>
         <ul class="audience" id="event-audience"></ul>
         <p style="margin-top:28px" id="event-reg-note" class="muted"></p>
@@ -91,9 +125,9 @@
     <section class="section" id="programme">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">5 March 2027</span>
-          <h2>Programme</h2>
-          <p>Preliminary programme. Click an entry to show its description.</p>
+          <span class="eyebrow">5 March 2027 · SQUARE, University of St.Gallen</span>
+          <h2>Preliminary programme</h2>
+          <p>Preliminary programme, subject to change. Speakers will be announced progressively. Click an entry to show its description.</p>
         </div>
         <div class="filters" id="prog-filters"></div>
         <ul class="programme" id="prog-list"></ul>
@@ -101,7 +135,7 @@
     </section>
 
     <!-- Focus areas -->
-    <section class="section alt" id="focus">
+    <section class="section" id="focus">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Focus areas</span>
@@ -137,13 +171,15 @@
     </section>
 
     <!-- Team -->
-    <section class="section" id="team">
+    <section class="section alt" id="team">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Team</span>
           <h2>The team</h2>
         </div>
         <div class="grid cols-3" id="team-grid"></div>
+        <h3 class="team-sub" id="coord-title">Coordination</h3>
+        <div class="grid cols-3" id="coord-grid"></div>
         <h3 style="margin-top:48px" id="partners-title">Partners and supporters</h3>
         <div class="partners" id="partners"></div>
       </div>
@@ -152,7 +188,7 @@
     <!-- CTA -->
     <section class="cta">
       <div class="container">
-        <h2>Join the First St.Gallen Strategic Cybersecurity Day</h2>
+        <h2>Join the HSG Strategic Cybersecurity Day</h2>
         <p id="cta-text"></p>
         <div id="cta-btn"></div>
       </div>
@@ -178,7 +214,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
