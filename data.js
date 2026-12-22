@@ -123,22 +123,6 @@ window.SITE_DATA = {
     { time: "17:35", title: "Apéro", type: "break" }
   ],
 
-  // Numbered focus areas with an expandable "More" text and optional links.
-  focusAreas: [
-    { title: "Cybersecurity strategy and governance", summary: "Aligning security with business and public-sector strategy.",
-      more: "How organisations set priorities, govern cyber risk and connect security investments to their strategic goals.", links: [] },
-    { title: "Crisis management", summary: "Leading through cyber incidents.",
-      more: "Preparation, decision-making and communication before, during and after security incidents.", links: [] },
-    { title: "Security awareness and human factors", summary: "People as a central part of security.",
-      more: "Understanding how people perceive and act on security, and designing awareness and processes that work in practice.", links: [] },
-    { title: "Privacy and trust", summary: "Protecting data and earning trust.",
-      more: "Privacy-preserving systems, data governance and the trust relationships between organisations, users and the state.", links: [] },
-    { title: "AI security", summary: "Securing AI systems and using AI for defence.",
-      more: "Adversarial attacks and defences, LLM and AI agent security, and the governance of AI in critical settings.", links: [] },
-    { title: "Post-quantum security", summary: "Preparing for the quantum era.",
-      more: "Migration to post-quantum cryptography and its organisational and strategic implications.", links: [] }
-  ],
-
   // Events tracker: entries are sorted automatically into upcoming and past by date.
   events: [
     { date: "2027-03-05", time: "14:00 – 19:00", title: "HSG Strategic Cybersecurity Day",
@@ -177,8 +161,8 @@ window.SITE_DATA = {
   ],
 
   contact: {
-    organiser: "Institute of Computer Science (ICS-HSG), University of St.Gallen",
-    address: "Rosenbergstrasse 30, 9000 St.Gallen, Switzerland",
+    organiser: "HSG Strategic Cybersecurity HUB, Institute of Computer Science (ICS-HSG), University of St.Gallen",
+    address: "Torstr. 25, 9000 St.Gallen, Switzerland",
     email: "",   // leave empty to hide; e.g. "cybersecurity-hub@unisg.ch"
     links: [
       { label: "LinkedIn", url: "https://www.linkedin.com/company/116053363/" },

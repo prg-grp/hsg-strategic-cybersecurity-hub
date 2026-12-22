@@ -175,21 +175,6 @@
   renderProgramme();
   }
 
-  /* ---------- Focus areas ---------- */
-  $("focus-grid").innerHTML = D.focusAreas.map((f, i) => `
-    <div class="card focus">
-      <div class="num">${String(i + 1).padStart(2, "0")}</div>
-      <h3>${esc(f.title)}</h3>
-      <p class="muted" style="margin:0">${esc(f.summary)}</p>
-      ${f.more ? `<div class="more-text">${esc(f.more)}</div><button class="more" type="button">More</button>` : ""}
-      ${f.links && f.links.length ? `<div class="links">${f.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ")}</div>` : ""}
-    </div>`).join("");
-  $("focus-grid").addEventListener("click", (e) => {
-    const b = e.target.closest("button.more"); if (!b) return;
-    const card = b.closest(".focus"); card.classList.toggle("open");
-    b.textContent = card.classList.contains("open") ? "Less" : "More";
-  });
-
   /* ---------- Events tracker ---------- */
   if (show.eventsTracker) {
   const today = new Date(); today.setHours(0, 0, 0, 0);
