@@ -8,7 +8,7 @@
   /* ---------- Section switches ---------- */
   const show = Object.assign({ event: true, eventsTracker: true, participate: true, partners: true, study: true }, D.show || {});
   const remove = (sel) => document.querySelectorAll(sel).forEach((n) => n.remove());
-  if (!show.event) remove("#event-card, #event-teaser, #event, #programme, .cta, nav a[href='#event'], nav a[href='#programme'], .hero .actions a[href='#event']");
+  if (!show.event) remove("#event-card, #event-teaser, #event-block, #event, #programme, .cta, nav a[href='#event'], nav a[href='#programme'], .hero .actions a[href='#event']");
   if (!show.study) remove("#study-card, #study, nav a[href='#study']");
   // When both cards are on, keep the specialisation in the hero and move the event card into the event section.
   if (show.event && show.study) { const slot = $("event-card-slot"), card = $("event-card"); if (slot && card) slot.appendChild(card); }

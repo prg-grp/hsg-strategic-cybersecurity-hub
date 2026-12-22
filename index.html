@@ -6,7 +6,7 @@
   <title>HSG Strategic Cybersecurity Hub</title>
   <meta name="description" content="HSG Strategic Cybersecurity Hub at the University of St.Gallen: connecting cybersecurity research, leadership, and practice.">
   <link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
 
@@ -65,13 +65,22 @@
     </section>
 
     <!-- Master specialisation -->
-    <section class="section study" id="study">
+    <section class="section study block block-study" id="study">
+      <div class="block-band">
+        <div class="container"><span class="block-label">Study</span><span class="block-title">Master in Computer Science · Specialisation in Strategic Cybersecurity</span></div>
+      </div>
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" id="study-eyebrow"></span>
-          <h2 id="study-title"></h2>
-          <p class="programme" id="study-programme"></p>
-          <p id="study-intro"></p>
+        <div class="study-top">
+          <div class="section-head">
+            <span class="eyebrow" id="study-eyebrow"></span>
+            <h2 id="study-title"></h2>
+            <p class="programme" id="study-programme"></p>
+            <p id="study-intro"></p>
+          </div>
+          <figure class="study-visual">
+            <img src="img/strategic-cybersecurity-lock.jpg" alt="Specialisation in Strategic Cybersecurity" width="663" height="662">
+            <span class="study-badge">NEW</span>
+          </figure>
         </div>
         <div class="grid cols-3" id="study-pillars"></div>
         <div class="study-bottom">
@@ -100,8 +109,12 @@
       </div>
     </section>
 
-    <!-- Flagship event -->
-    <section class="section alt" id="event">
+    <!-- Strategic Cybersecurity Day: event + programme -->
+    <div class="block block-event" id="event-block">
+      <div class="block-band">
+        <div class="container"><span class="block-label">Event</span><span class="block-title">HSG Strategic Cybersecurity Day · 5 March 2027 · SQUARE, University of St.Gallen</span></div>
+      </div>
+    <section class="section" id="event">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow" id="event-label"></span>
@@ -121,8 +134,8 @@
       </div>
     </section>
 
-    <!-- Programme -->
-    <section class="section" id="programme">
+    <!-- Programme (part of the Day) -->
+    <section class="section programme-section" id="programme">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">5 March 2027 · SQUARE, University of St.Gallen</span>
@@ -133,6 +146,15 @@
         <ul class="programme" id="prog-list"></ul>
       </div>
     </section>
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Join the HSG Strategic Cybersecurity Day</h2>
+        <p id="cta-text"></p>
+        <div id="cta-btn"></div>
+      </div>
+    </section>
+    </div>
 
     <!-- Focus areas -->
     <section class="section" id="focus">
@@ -185,14 +207,7 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta">
-      <div class="container">
-        <h2>Join the HSG Strategic Cybersecurity Day</h2>
-        <p id="cta-text"></p>
-        <div id="cta-btn"></div>
-      </div>
-    </section>
+
 
     <!-- Contact -->
     <section class="section" id="contact">
@@ -214,7 +229,7 @@
     </div>
   </footer>
 
-  <script src="data.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="data.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

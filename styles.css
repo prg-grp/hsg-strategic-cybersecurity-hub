@@ -352,3 +352,42 @@ footer a { color: var(--white); opacity: .85; margin-left: 18px; }
 .hero .container { grid-template-columns: 1.5fr 1fr; }
 .hero { padding: 72px 0 64px; }
 .team-sub { margin-top: 44px; color: var(--hsg-green-dark); }
+
+/* ---- Strong section separation and topic blocks ---- */
+.section { padding: 88px 0; }
+main > .section + .section, main > .block + .section, main > .section + .block { border-top: 1px solid var(--hsg-border); }
+.block-band { padding: 16px 0; }
+.block-band .container { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+.block-label { font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.block-title { font-weight: 600; font-size: .95rem; letter-spacing: .01em; }
+
+.block-study { background: var(--hsg-green-light); border-top: 6px solid var(--hsg-green); padding-top: 0; }
+.block-study .block-band { background: rgba(0,122,61,.10); border-bottom: 1px solid rgba(0,122,61,.2); margin-bottom: 64px; }
+.block-study .block-label { background: var(--hsg-green); color: var(--white); }
+.block-study .block-title { color: var(--hsg-green-dark); }
+.block-study .card { background: var(--white); }
+
+.block-event { background: var(--hsg-grey-light); border-top: 6px solid var(--hsg-green-dark); }
+.block-event .block-band { background: var(--hsg-green-dark); color: var(--white); }
+.block-event .block-label { background: var(--white); color: var(--hsg-green-dark); }
+.block-event .block-title { color: var(--white); }
+.block-event .section { padding: 72px 0; }
+.block-event .programme-section { border-top: 2px solid var(--hsg-green-dark); background: var(--white); }
+.block-event .programme-section .section-head .eyebrow::before { content: "Part of the HSG Strategic Cybersecurity Day · "; }
+.block-event .cta { padding: 48px 0; }
+.block-event .event-card, .block-event .card { background: var(--white); }
+.block-event .programme .time { color: var(--hsg-green-dark); }
+
+/* ---- Specialisation visual ---- */
+.study-top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; margin-bottom: 40px; }
+.study-top .section-head { margin-bottom: 0; }
+.study-visual { margin: 0; }
+.study-visual img { width: 100%; height: auto; border-radius: var(--radius); box-shadow: 0 12px 36px rgba(0,65,42,.18); }
+@media (max-width: 900px) { .study-top { grid-template-columns: 1fr; } .study-visual { max-width: 420px; } }
+.study-visual { position: relative; }
+.study-badge {
+  position: absolute; left: 12%; bottom: 8%; width: 24%; aspect-ratio: 1 / 1; border-radius: 50%;
+  background: #f5e642; color: #1a1a1a; display: grid; place-items: center;
+  font-weight: 800; font-size: clamp(1.1rem, 2.4vw, 1.8rem); letter-spacing: .06em;
+  box-shadow: 0 8px 24px rgba(0,0,0,.35); transform: rotate(-8deg);
+}
